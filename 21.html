@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>JeuxSimples</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0; padding:0;
+      background: #f0f2f5;
+      color:#333;
+    }
+    header {
+      background: linear-gradient(135deg, #000, #000);
+      color:white;
+      padding:30px 20px;
+      text-align:center;
+      box-shadow:0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav {
+      display:flex; justify-content:center; flex-wrap:wrap;
+      background:#222; padding:10px;
+      box-shadow:0 2px 4px rgba(0,0,0,0.2);
+    }
+    nav a {
+      color:white; padding:10px 15px; text-decoration:none;
+      margin:4px; font-size:15px;
+      border-radius:20px; transition:background 0.3s;
+    }
+    nav a:hover { background:#000; }
+
+    .search-bar {
+      text-align:center; padding:20px; background:#fff;
+      box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    }
+    .search-bar input {
+      padding:10px; width:80%; max-width:400px;
+      border:1px solid #ccc; border-radius:25px;
+      outline:none; font-size:15px;
+      transition:0.3s;
+    }
+    .search-bar input:focus {
+      border-color:#000; box-shadow:0 0 5px #000;
+    }
+
+    .game-list {
+      display:flex;
+      flex-direction:column;
+      gap:15px; 
+      padding:20px;
+      max-width:700px;
+      margin:auto;
+    }
+    .game-item {
+      background:white; border-radius:10px; overflow:hidden;
+      display:flex; align-items:flex-start;
+      box-shadow:0 3px 6px rgba(0,0,0,0.1);
+      transition:transform 0.25s, box-shadow 0.25s, opacity 0.3s ease;
+    }
+    .game-item:hover {
+      transform:translateY(-3px);
+      box-shadow:0 6px 12px rgba(0,0,0,0.15);
+    }
+    .game-item img {
+      width:150px; height:100px; object-fit:cover;
+      border-radius:10px 0 0 10px;
+    }
+    .game-content {
+      padding:15px;
+      flex:1;
+    }
+    .game-content a {
+      display:block;
+      color:#333; text-decoration:none; font-weight:bold;
+      font-size:18px;
+      margin-bottom:8px;
+      transition:color 0.3s;
+    }
+    .game-content a:hover { color:#000; }
+
+    .game-content p {
+      margin:0; line-height:1.4em; font-size:14px;
+    }
+
+    .game-item.hide {
+      opacity: 0;
+      pointer-events: none;
+      height:0;
+      margin:0;
+      padding:0;
+    }
+
+    footer {
+      text-align:center; padding:20px;
+      background:#222; color:#bbb;
+      margin-top:30px;
+    }
+
+    @media (max-width:600px) {
+      .game-item { flex-direction:column; }
+      .game-item img { width:100%; height:150px; border-radius:10px 10px 0 0; }
+      .game-content { padding:10px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>À quoi tu joues aujourd’hui ?</h1>
+  <p>Découvrez les meilleurs jeux du moment</p>
+</header>
+
+<nav>
+  <a href="#" onclick="filterGames('all')">Tous</a>
+  <a href="#" onclick="filterGames('populaire')">Populaires</a>
+  <a href="#" onclick="filterGames('reflexe')">Réflexe</a>
+  <a href="#" onclick="filterGames('puzzle')">Puzzle</a>
+  <a href="#" onclick="filterGames('course')">Course</a>
+  <a href="#" onclick="filterGames('aventure')">Aventure</a>
+  <a href="#" onclick="filterGames('sport')">Sport</a>
+</nav>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" onkeyup="searchGames()" placeholder="🔍 Rechercher un jeu...">
+</div>
+
+<main>
+  <section class="game-list" id="gameList">
+
+    <div class="game-item populaire">
+      <img src="images/fortnite.jpg" alt="Fortnite">
+      <div class="game-content">
+        <a href="https://www.fortnite.com/?lang=fr" target="_blank" rel="noopener noreferrer">Fortnite</a>
+        <p>Fortnite est un jeu de bataille royale où 100 joueurs s'affrontent.</p>
+        <p>Construisez des structures pour vous protéger ou prendre l'avantage.</p>
+        <p>De nombreux skins et événements saisonniers sont disponibles.</p>
+        <p>Le jeu est gratuit et constamment mis à jour avec du nouveau contenu.</p>
+      </div>
+    </div>
+
+    <div class="game-item reflexe">
+      <img src="images/roblox.jpg" alt="Roblox">
+      <div class="game-content">
+        <a href="https://www.roblox.com/fr" target="_blank" rel="noopener noreferrer">Roblox</a>
+        <p>Roblox est une plateforme où les joueurs créent et partagent leurs jeux.</p>
+        <p>Vous pouvez explorer des milliers de mondes différents créés par la communauté.</p>
+        <p>Idéal pour les amateurs de créativité et de socialisation en ligne.</p>
+        <p>Des événements spéciaux et des objets exclusifs sont régulièrement ajoutés.</p>
+      </div>
+    </div>
+
+    <div class="game-item puzzle">
+      <img src="images/minecraft.jpg" alt="Minecraft">
+      <div class="game-content">
+        <a href="https://www.minecraft.net/fr-fr" target="_blank" rel="noopener noreferrer">Minecraft</a>
+        <p>Minecraft est un jeu de construction en monde ouvert où tout est possible.</p>
+        <p>Collectez des ressources et créez des structures uniques.</p>
+        <p>Explorez des cavernes, combattez des monstres et survivez dans le monde.</p>
+        <p>Le mode créatif permet de laisser libre cours à votre imagination.</p>
+      </div>
+    </div>
+
+    <div class="game-item course">
+      <img src="images/gta5.jpg" alt="GTA V">
+      <div class="game-content">
+        <a href="https://www.rockstargames.com/fr/gta-v" target="_blank" rel="noopener noreferrer">GTA V</a>
+        <p>GTA V est un jeu d'action et d'aventure dans une ville ouverte.</p>
+        <p>Incarnez trois personnages avec des missions variées et captivantes.</p>
+        <p>Explorez Los Santos en voiture, avion ou à pied.</p>
+        <p>Le mode en ligne permet de jouer avec vos amis dans un monde vivant.</p>
+      </div>
+    </div>
+
+    <div class="game-item aventure">
+      <img src="images/blackops6.jpg" alt="Black Ops 6">
+      <div class="game-content">
+        <a href="https://www.callofduty.com/fr/blackops6" target="_blank" rel="noopener noreferrer">Call of Duty: Black Ops 6</a>
+        <p>Un jeu de tir à la première personne avec des missions intenses.</p>
+        <p>Combattez en multijoueur ou explorez le mode campagne captivant.</p>
+        <p>Armes et équipements variés pour adapter votre style de jeu.</p>
+        <p>Les graphismes immersifs et le gameplay rapide vous tiennent en haleine.</p>
+      </div>
+    </div>
+
+    <div class="game-item sport">
+      <img src="images/warzone.jpg" alt="Warzone">
+      <div class="game-content">
+        <a href="https://www.callofduty.com/fr/warzone" target="_blank" rel="noopener noreferrer">Call of Duty: Warzone</a>
+        <p>Warzone est un jeu de bataille royale palpitant et compétitif.</p>
+        <p>Affrontez des dizaines de joueurs dans des combats tactiques.</p>
+        <p>Utilisez des armes variées et du matériel stratégique pour survivre.</p>
+        <p>Le jeu se renouvelle régulièrement avec de nouvelles cartes et missions.</p>
+      </div>
+    </div>
+
+    <div class="game-item sport">
+      <img src="images/easportsfc25.jpg" alt="EA Sports FC 25">
+      <div class="game-content">
+        <a href="https://www.ea.com/fr/games/ea-sports-fc/fc-25" target="_blank" rel="noopener noreferrer">EA Sports FC 25</a>
+        <p>EA Sports FC 25 est un jeu de football réaliste et immersif.</p>
+        <p>Jouez avec vos équipes favorites dans différents modes de jeu.</p>
+        <p>Améliorez vos compétences et participez à des tournois en ligne.</p>
+        <p>Les graphismes et animations rendent chaque match captivant.</p>
+      </div>
+    </div>
+
+    <div class="game-item reflexe">
+      <img src="images/rocketleague.jpg" alt="Rocket League">
+      <div class="game-content">
+        <a href="https://www.rocketleague.com/fr" target="_blank" rel="noopener noreferrer">Rocket League</a>
+        <p>Rocket League combine football et voitures acrobatiques pour un gameplay unique.</p>
+        <p>Jouez en solo ou en équipe pour marquer des buts spectaculaires.</p>
+        <p>Personnalisez vos véhicules et participez à des compétitions intenses.</p>
+        <p>Un mélange parfait de rapidité, stratégie et action fun.</p>
+      </div>
+    </div>
+
+    <div class="game-item populaire">
+      <img src="images/valorant.jpg" alt="Valorant">
+      <div class="game-content">
+        <a href="https://playvalorant.com/fr-fr/" target="_blank" rel="noopener noreferrer">Valorant</a>
+        <p>Valorant est un jeu de tir tactique multijoueur à la première personne.</p>
+        <p>Choisissez un agent avec des compétences uniques pour votre équipe.</p>
+        <p>Travaillez en équipe pour planifier des attaques et défendre des zones.</p>
+        <p>Compétitif et stratégique, parfait pour les amateurs de FPS.</p>
+      </div>
+    </div>
+
+    <div class="game-item aventure">
+      <img src="images/farmingsimulator.jpg" alt="Farming Simulator">
+      <div class="game-content">
+        <a href="https://www.farming-simulator.com/?lang=fr&country=fr" target="_blank" rel="noopener noreferrer">Farming Simulator</a>
+        <p>Farming Simulator vous plonge dans la vie agricole réaliste.</p>
+        <p>Plantez, récoltez et gérez vos cultures avec des machines authentiques.</p>
+        <p>Élevez des animaux et développez votre ferme pour prospérer.</p>
+        <p>Un jeu relaxant et immersif pour tous les amateurs de simulation.</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p>📧 Contact : <a href="mailto:abel.ganahl@gmail.com" style="color:#000; text-decoration:none;">abel.ganahl@gmail.com</a></p>
+</footer>
+
+<script>
+  function filterGames(category) {
+    let games = document.querySelectorAll('.game-item');
+    games.forEach(game => {
+      if(category === 'all') {
+        game.classList.remove('hide');
+      } else {
+        if(game.classList.contains(category)) {
+          game.classList.remove('hide');
+        } else {
+          game.classList.add('hide');
+        }
+      }
+    });
+  }
+
+  function searchGames() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let games = document.querySelectorAll('.game-item');
+    games.forEach(game => {
+      let title = game.querySelector('a').innerText.toLowerCase();
+      if(title.includes(input)) {
+        game.classList.remove('hide');
+      } else {
+        game.classList.add('hide');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
